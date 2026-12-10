@@ -1,20 +1,24 @@
-# ResumeIQ — NLP Resume Analyzer & ATS Scorer
+# ResumeIQ — AI Resume Analyzer & ATS Scorer
 
-A full-stack web application that parses resumes, evaluates **ATS (Applicant Tracking System)** compatibility against target job descriptions, and surfaces missing keywords and actionable improvements using **Python**, **NLP**, **FastAPI**, and **React**.
+A full-stack web application that parses PDF resumes, evaluates **ATS (Applicant Tracking System)** compatibility against job descriptions using **Google GenAI** and **Scikit-learn**, and generates structured PDF feedback reports with **Django** and **PostgreSQL**.
+
+**Live Demo:** [resumeiq-r4i0.onrender.com](https://resumeiq-r4i0.onrender.com)
 
 ---
 
 ## Key Features
-- **Automated Resume Parsing:** Extracts structured sections, skills, and experience from uploaded resume files.
-- **ATS Compatibility Scoring:** Calculates a match score comparing candidate profiles against job description requirements.
-- **Skill Gap & Keyword Analysis:** Identifies missing technical skills and high-impact keywords to improve recruiter screening rates.
-- **Interactive Review Dashboard:** Clean React frontend for uploading resumes, pasting job descriptions, and viewing real-time scoring breakdowns.
+- **Automated PDF Resume Parsing:** Extracts structured text and sections from uploaded resume files using `pdfplumber`.
+- **Hybrid AI & ML Scoring:** Combines **Scikit-learn** analysis with **Google GenAI** to score ATS compatibility, surface skill gaps, and recommend actionable improvements.
+- **Downloadable PDF Reports:** Generates clean, exportable evaluation reports using `reportlab`.
+- **Responsive UI & Cloud Deployment:** Styled with a mobile-responsive Django theme and deployed to production on Render using Gunicorn, WhiteNoise, and PostgreSQL.
 
 ---
 
 ## Tech Stack
-- **NLP & Backend:** Python, FastAPI, Uvicorn, Natural Language Processing
-- **Frontend:** React, JavaScript, CSS
+- **Backend & Web:** Python, Django, Gunicorn, WhiteNoise
+- **AI, ML & Data:** Google GenAI (`google-genai`), Scikit-learn, Pandas, NumPy
+- **PDF Processing:** `pdfplumber`, `reportlab`
+- **Database & Deployment:** PostgreSQL (`psycopg`), Render
 
 ---
 
@@ -22,20 +26,22 @@ A full-stack web application that parses resumes, evaluates **ATS (Applicant Tra
 
 ### 1. Clone the repository
 ```bash
-git clone [https://github.com/SARTHAKSSS-MAKER/](https://github.com/SARTHAKSSS-MAKER/)<your-resumeiq-repo-name>.git
-cd <your-resumeiq-repo-name>
+git clone https://github.com/SARTHAKSSS-MAKER/ResumeIQ.git
+cd ResumeIQ
 ```
 
-### 2. Run the Backend (FastAPI)
+### 2. Create a virtual environment & install dependencies
 ```bash
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn main:app --reload
 ```
 
-### 3. Run the Frontend (React)
+### 3. Configure environment variables
+Create a `.env` file in the project root with your required keys (such as your Gemini API key and database URL, if using PostgreSQL locally).
+
+### 4. Run migrations & start the server
 ```bash
-npm install
-npm run dev
+python manage.py migrate
+python manage.py runserver
 ```
